@@ -1,29 +1,31 @@
- <!DOCTYPE html>
- <html lang="en">
- <head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>User Profile – GLA University LMS</title>
   <link rel="stylesheet" href="css/style.css" />
+  <script src="js/icons.js" defer></script>
   <script src="js/auth.js" defer></script>
 </head>
-<body>
+<body class="profile-body">
   <!-- Top Navigation -->
   <nav class="navbar">
     <div class="nav-brand">
-      GLA LMS <span class="badge badge-green">Active Session</span>
+      GLA LMS <span class="badge badge-green session-badge">Active Session</span>
     </div>
     <ul class="nav-links">
       <li><a href="courses.html">Courses</a></li>
       <li><a href="dashboard.html">Dashboard</a></li>
       <li><a href="assignments.html">Assignments</a></li>
       <li><a href="profile.html" class="active">Profile</a></li>
-      <li><button class="btn-ghost" onclick="handleLogout()">Logout</button></li>
+      <li><span id="navUserName" class="nav-user-name" aria-live="polite"></span></li>
+      <li><button id="navAuthBtn" class="btn-ghost" onclick="handleLogout()">Logout</button></li>
     </ul>
   </nav>
 
   <!-- Profile Container -->
-  <main class="main-container" style="max-width:760px;">
+  <main class="main-container profile-main" style="max-width:760px;">
     <div class="card animate-in" style="padding:2.5rem 2rem;text-align:center;">
       <div id="avatar" class="avatar-lg" style="margin:0 auto 1rem;width:88px;height:88px;font-size:2rem;border:4px solid var(--accent);box-shadow:var(--shadow-md);">
         ?
@@ -38,6 +40,10 @@
         <tr>
           <td style="font-weight:700;color:var(--text-secondary);width:150px;padding:0.6rem 0;">University ID:</td>
           <td id="pId" style="font-weight:600;">—</td>
+        </tr>
+        <tr>
+          <td style="font-weight:700;color:var(--text-secondary);padding:0.6rem 0;">Username:</td>
+          <td id="pUsername" style="font-weight:600;">—</td>
         </tr>
         <tr>
           <td style="font-weight:700;color:var(--text-secondary);padding:0.6rem 0;">Institutional Email:</td>
@@ -81,42 +87,38 @@
       </div>
     </div>
 
-    <!-- Next Page Navigation -->
-    <div class="bottom-page-nav animate-in" style="margin-top:2rem;">
-      <a href="dashboard.html" class="btn-ghost" style="text-decoration:none;">
-        ← Back to Dashboard
-      </a>
-      <a href="courses.html" class="btn-primary" style="text-decoration:none;">
-        Explore More Courses →
-      </a>
-    </div>
   </main>
 
   <script>
-    const user = checkAuth();
-    if (user) {
-      const initials = user.name.replace(/^(Prof\.|Dr\.)\s*/, "").split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
+    let profileUser = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      profileUser = checkAuth();
+      if (!profileUser) return;
+
+      const initials = profileUser.name.replace(/^(Prof\.|Dr\.)\s*/, "").split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
       document.getElementById("avatar").textContent = initials;
-      document.getElementById("pName").textContent = user.name;
-      document.getElementById("pRole").textContent = user.role + " account";
-      document.getElementById("pId").textContent = user.universityId || user.rollNo || user.id || "—";
-      document.getElementById("pEmail").textContent = user.username;
-      document.getElementById("pDept").textContent = user.department || "Computer Science & Engineering";
+      document.getElementById("pName").textContent = profileUser.name;
+      document.getElementById("pRole").textContent = profileUser.role + " account";
+      document.getElementById("pId").textContent = profileUser.universityId || profileUser.rollNo || profileUser.id || "—";
+      document.getElementById("pUsername").textContent = profileUser.username || "—";
+      document.getElementById("pEmail").textContent = profileUser.email || profileUser.username || "—";
+      document.getElementById("pDept").textContent = profileUser.department || "Computer Science & Engineering";
 
-      if (user.semester) {
+      if (profileUser.semester) {
         document.getElementById("semRow").style.display = "table-row";
-        document.getElementById("pSem").textContent = user.semester;
+        document.getElementById("pSem").textContent = profileUser.semester;
       }
-      if (user.section) {
+      if (profileUser.section) {
         document.getElementById("secRow").style.display = "table-row";
-        document.getElementById("pSec").textContent = user.section;
+        document.getElementById("pSec").textContent = profileUser.section;
       }
 
-      document.getElementById("nameEdit").value = user.name;
+      document.getElementById("nameEdit").value = profileUser.name;
 
       // Render enrolled badges
       renderEnrolledSummary();
-    }
+    });
 
     function renderEnrolledSummary() {
       const container = document.getElementById("enrolledCoursesBadges");
@@ -137,20 +139,21 @@
 
     function saveName() {
       const n = document.getElementById("nameEdit").value.trim();
-      if (!n) return;
-      user.name = n;
-      sessionStorage.setItem("currentUser", JSON.stringify(user));
+      if (!n || !profileUser) return;
+      profileUser.name = n;
+      sessionStorage.setItem("currentUser", JSON.stringify(profileUser));
+      updateNavForUser(profileUser);
       document.getElementById("pName").textContent = n;
       const initials = n.replace(/^(Prof\.|Dr\.)\s*/, "").split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
       document.getElementById("avatar").textContent = initials;
-      alert("✅ Display name updated successfully for this active session.");
+      alert("Display name updated for this active session.");
     }
   </script>
 
   <!-- Footer -->
   <footer style="text-align:center;padding:2.5rem 1rem;background:var(--surface);border-top:1px solid var(--border);margin-top:3rem;">
     <p style="font-weight:700;color:var(--text);margin-bottom:0.3rem;">GLA University &bull; Learning Management System</p>
-    <p class="muted" style="font-size:0.9rem;"> 3CB &bull; Group 5 &bull; B.Tech CSE (Core)</p>
+    <p class="muted" style="font-size:0.9rem;">Group 5 Mini Project &bull; B.Tech CSE 3rd Year</p>
   </footer>
 </body>
 </html>

@@ -4,24 +4,182 @@
     "username": "admin@gla.ac.in",
     "password": "admin@password123",
     "role": "admin",
-    "name": "System Administrator",
-    "department": "Computer Engineering"
+    "name": "Admin",
+    "universityId": "ADMIN-001",
+    "department": "Administration"
   },
   {
     "id": "USR-002",
     "username": "yash.singh@gla.ac.in",
-    "password": "teacher@password123",
+    "password": "faculty@password123",
     "role": "teacher",
     "name": "Prof. Yash Singh",
-    "department": "Computer Science"
+    "universityId": "FAC-1042",
+    "department": "Computer Science & Engineering",
+    "courses": ["CRS-001", "CRS-004", "CRS-007"]
   },
   {
     "id": "USR-003",
+    "username": "sonal.singh@gla.ac.in",
+    "password": "faculty@password123",
+    "role": "teacher",
+    "name": "Prof. Sonal Singh",
+    "universityId": "FAC-1098",
+    "department": "Computer Science & Engineering",
+    "courses": ["CRS-002", "CRS-005", "CRS-008"]
+  },
+  {
+    "id": "USR-004",
+    "username": "suneet.agnihotri@gla.ac.in",
+    "password": "faculty@password123",
+    "role": "teacher",
+    "name": "Prof. Suneet Kumar Agnihotri",
+    "universityId": "FAC-1156",
+    "department": "Computer Science & Engineering",
+    "courses": ["CRS-003", "CRS-006"]
+  },
+  {
+    "id": "USR-100",
     "username": "bhavishya.raj@gla.ac.in",
     "password": "student@password123",
     "role": "student",
     "name": "Bhavishya Raj",
-    "rollNo": "2415000441",
-    "semester": "5th Sem"
+    "universityId": "2415000101",
+    "semester": "5th Sem",
+    "section": "CSE-3A",
+    "department": "Computer Science & Engineering",
+    "enrolledCourses": ["CRS-001", "CRS-002", "CRS-003", "CRS-004", "CRS-006"]
+  },
+  {
+    "id": "USR-101",
+    "username": "aarav.sharma@gla.ac.in",
+    "password": "student@password123",
+    "role": "student",
+    "name": "Aarav Sharma",
+    "universityId": "2415000102",
+    "semester": "5th Sem",
+    "section": "CSE-3A",
+    "department": "Computer Science & Engineering",
+    "enrolledCourses": ["CRS-001", "CRS-003", "CRS-004", "CRS-007"]
+  },
+  {
+    "id": "USR-102",
+    "username": "priya.verma@gla.ac.in",
+    "password": "student@password123",
+    "role": "student",
+    "name": "Priya Verma",
+    "universityId": "2415000103",
+    "semester": "5th Sem",
+    "section": "CSE-3A",
+    "department": "Computer Science & Engineering",
+    "enrolledCourses": ["CRS-001", "CRS-002", "CRS-005", "CRS-006"]
+  },
+  {
+    "id": "USR-103",
+    "username": "rohan.gupta@gla.ac.in",
+    "password": "student@password123",
+    "role": "student",
+    "name": "Rohan Gupta",
+    "universityId": "2415000104",
+    "semester": "5th Sem",
+    "section": "CSE-3B",
+    "department": "Computer Science & Engineering",
+    "enrolledCourses": ["CRS-002", "CRS-003", "CRS-006", "CRS-008"]
+  },
+  {
+    "id": "USR-104",
+    "username": "ananya.singh@gla.ac.in",
+    "password": "student@password123",
+    "role": "student",
+    "name": "Ananya Singh",
+    "universityId": "2415000105",
+    "semester": "5th Sem",
+    "section": "CSE-3A",
+    "department": "Computer Science & Engineering",
+    "enrolledCourses": ["CRS-001", "CRS-004", "CRS-005", "CRS-007"]
+  },
+  {
+    "id": "USR-105",
+    "username": "vikram.patel@gla.ac.in",
+    "password": "student@password123",
+    "role": "student",
+    "name": "Vikram Patel",
+    "universityId": "2415000106",
+    "semester": "5th Sem",
+    "section": "CSE-3B",
+    "department": "Computer Science & Engineering",
+    "enrolledCourses": ["CRS-001", "CRS-003", "CRS-006", "CRS-008"]
+  },
+  {
+    "id": "USR-106",
+    "username": "sneha.agarwal@gla.ac.in",
+    "password": "student@password123",
+    "role": "student",
+    "name": "Sneha Agarwal",
+    "universityId": "2415000107",
+    "semester": "5th Sem",
+    "section": "CSE-3A",
+    "department": "Computer Science & Engineering",
+    "enrolledCourses": ["CRS-002", "CRS-004", "CRS-005", "CRS-007"]
+  },
+  {
+    "id": "USR-107",
+    "username": "arjun.mehta@gla.ac.in",
+    "password": "student@password123",
+    "role": "student",
+    "name": "Arjun Mehta",
+    "universityId": "2415000108",
+    "semester": "5th Sem",
+    "section": "CSE-3B",
+    "department": "Computer Science & Engineering",
+    "enrolledCourses": ["CRS-001", "CRS-003", "CRS-004", "CRS-008"]
+  },
+  {
+    "id": "USR-108",
+    "username": "kavya.joshi@gla.ac.in",
+    "password": "student@password123",
+    "role": "student",
+    "name": "Kavya Joshi",
+    "universityId": "2415000109",
+    "semester": "5th Sem",
+    "section": "CSE-3A",
+    "department": "Computer Science & Engineering",
+    "enrolledCourses": ["CRS-002", "CRS-005", "CRS-006", "CRS-007"]
+  },
+  {
+    "id": "USR-109",
+    "username": "ishaan.tiwari@gla.ac.in",
+    "password": "student@password123",
+    "role": "student",
+    "name": "Ishaan Tiwari",
+    "universityId": "2415000110",
+    "semester": "5th Sem",
+    "section": "CSE-3B",
+    "department": "Computer Science & Engineering",
+    "enrolledCourses": ["CRS-001", "CRS-004", "CRS-006", "CRS-008"]
+  },
+  {
+    "id": "USR-110",
+    "username": "diya.chauhan@gla.ac.in",
+    "password": "student@password123",
+    "role": "student",
+    "name": "Diya Chauhan",
+    "universityId": "2415000111",
+    "semester": "5th Sem",
+    "section": "CSE-3A",
+    "department": "Computer Science & Engineering",
+    "enrolledCourses": ["CRS-002", "CRS-003", "CRS-005", "CRS-007", "CRS-008"]
+  },
+  {
+    "id": "USR-111",
+    "username": "aditya.yadav@gla.ac.in",
+    "password": "student@password123",
+    "role": "student",
+    "name": "Aditya Yadav",
+    "universityId": "2415000112",
+    "semester": "5th Sem",
+    "section": "CSE-3B",
+    "department": "Computer Science & Engineering",
+    "enrolledCourses": ["CRS-001", "CRS-003", "CRS-004", "CRS-006"]
   }
 ]

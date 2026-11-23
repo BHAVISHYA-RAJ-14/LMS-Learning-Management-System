@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Portal Login – GLA University LMS</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/icons.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body class="auth-body">
+  <div class="login-wrapper">
+    <div class="login-card animate-in">
+      <div class="brand-header">
+        <div style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:3px solid var(--accent);font-size:1.3rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem;">
+          GLA
+        </div>
+        <h2 style="font-size:1.6rem;color:var(--primary);margin-bottom:0.25rem;">University LMS Portal</h2>
+        <p class="muted" style="font-size:0.95rem;">Department of Computer Engineering &bull; Mathura</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="email" style="font-size:0.95rem;font-weight:600;">Institutional ID / Email</label>
+          <input 
+            type="email" 
+            id="email" 
+            required 
+            placeholder="e.g., bhavishya.raj@gla.ac.in" 
+            style="font-size:1rem;padding:0.75rem;" 
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password" style="font-size:0.95rem;font-weight:600;">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            required 
+            placeholder="••••••••••••" 
+            style="font-size:1rem;padding:0.75rem;" 
+          />
+        </div>
+
+        <div id="error-msg" class="alert-error" style="display:none;margin-bottom:1rem;"></div>
+
+        <button type="submit" class="btn-primary" style="padding:0.8rem;font-size:1.05rem;font-weight:700;">
+          Authenticate Session →
+        </button>
+      </form>
+
+      <!-- Quick 1-Click Viva Demo Fillers -->
+      <div style="margin-top:1.5rem;border-top:1px dashed var(--border);padding-top:1.2rem;">
+        <span class="muted demo-credentials-heading" style="font-size:0.85rem;display:block;text-align:center;margin-bottom:0.6rem;font-weight:600;">
+          <svg class="lms-icon" aria-hidden="true"><use href="icons.svg#icon-sparkles"></use></svg>
+          Quick demo sign-in
+        </span>
+        <div class="demo-credential-actions">
+          <button type="button" class="btn-ghost" style="font-size:0.82rem;padding:0.35rem 0.65rem;" onclick="fillDemo('student')">
+            <svg class="lms-icon" aria-hidden="true"><use href="icons.svg#icon-user"></use></svg>Student
+          </button>
+          <button type="button" class="btn-ghost" style="font-size:0.82rem;padding:0.35rem 0.65rem;" onclick="fillDemo('teacher')">
+            <svg class="lms-icon" aria-hidden="true"><use href="icons.svg#icon-graduation-cap"></use></svg>Faculty
+          </button>
+          <button type="button" class="btn-ghost" style="font-size:0.82rem;padding:0.35rem 0.65rem;" onclick="fillDemo('admin')">
+            <svg class="lms-icon" aria-hidden="true"><use href="icons.svg#icon-shield"></use></svg>Admin
+          </button>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:1.25rem;">
+        <a href="index.html" style="color:var(--text-secondary);font-size:0.92rem;text-decoration:none;">
+          ← Return to Courses Catalog (Guest Mode)
+        </a>
+      </div>
+
+      <p class="muted" style="margin-top:1.25rem;font-size:0.82rem;text-align:center;">
+        Zero-Dependency Client-Side Storage &bull; Session Isolation &bull; Group 5
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function fillDemo(role) {
+      const emailField = document.getElementById("email");
+      const passField = document.getElementById("password");
+      if (role === "student") {
+        emailField.value = "bhavishya.raj@gla.ac.in";
+        passField.value = "student@password123";
+      } else if (role === "teacher") {
+        emailField.value = "yash.singh@gla.ac.in";
+        passField.value = "teacher@password123";
+      } else if (role === "admin") {
+        emailField.value = "admin@gla.ac.in";
+        passField.value = "admin@password123";
+      }
+    }
+  </script>
+</body>
+</html>

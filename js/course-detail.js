@@ -71,18 +71,15 @@ function renderCoursePage(course, assignments) {
     "Bhavishya Raj", "Aarav Sharma", "Priya Verma", "Ananya Singh",
     "Vikram Patel", "Sneha Agarwal", "Arjun Mehta", "Kavya Joshi"
   ];
+  const enrolledCount = course.activeEnrolled || students.length;
 
   container.innerHTML = `
-    <!-- Top Breadcrumb & Next Navigation -->
+    <!-- Course Breadcrumb -->
     <nav class="breadcrumb-bar animate-in">
       <div class="breadcrumb-links">
         <a href="courses.html">Courses</a> &rsaquo; 
         <span class="muted">${course.code}</span> &rsaquo; 
         <strong>${course.title}</strong>
-      </div>
-      <div class="nav-shortcut-btns">
-        <a href="courses.html" class="btn-ghost" style="text-decoration:none;font-size:0.85rem;">← Course Catalog</a>
-        <a href="assignments.html" class="btn-primary" style="text-decoration:none;font-size:0.85rem;">Assignments Portal →</a>
       </div>
     </nav>
 
@@ -92,14 +89,14 @@ function renderCoursePage(course, assignments) {
         <div class="hero-badges">
           <span class="badge badge-green">${course.code}</span>
           <span class="badge badge-grey">Department of Computer Engineering</span>
-          ${course.popular ? '<span class="badge badge-orange">🔥 Popular Pick</span>' : ''}
+          ${course.popular ? `<span class="badge badge-orange">${lmsIcon("flame")}Popular Pick</span>` : ""}
         </div>
         <h1 class="hero-title">${course.title}</h1>
         <p class="hero-lead">${course.description || "In-depth university curriculum designed to build practical engineering mastery."}</p>
 
         <div class="hero-faculty-info">
           <div class="instructor-pill">
-            <span class="avatar-sm">👨‍🏫</span>
+            <span class="avatar-sm">${lmsIcon("graduation-cap")}</span>
             <div>
               <strong>${course.instructor}</strong>
               <p class="muted" style="font-size:0.8rem;">Course Lead &bull; GLA University</p>
@@ -111,18 +108,18 @@ function renderCoursePage(course, assignments) {
         <div class="hero-metrics-grid">
           <div class="metric-card">
             <span class="metric-label">Estimated Completion</span>
-            <strong class="metric-val">⏱ ${weeks}</strong>
+            <strong class="metric-val">${lmsIcon("clock")}${weeks}</strong>
             <span class="metric-sub">~${totalHours} total learning hrs</span>
           </div>
           <div class="metric-card">
             <span class="metric-label">Academic Credits</span>
-            <strong class="metric-val">⚡ ${course.credits} Credits</strong>
+            <strong class="metric-val">${lmsIcon("book-open")}${course.credits} Credits</strong>
             <span class="metric-sub">University Approved</span>
           </div>
           <div class="metric-card">
             <span class="metric-label">Enrolled Students</span>
-            <strong class="metric-val">👥 ${students.length} Learners</strong>
-            <span class="metric-sub"><a href="#students-section" style="color:var(--primary);text-decoration:underline;">View student roster</a></span>
+            <strong class="metric-val">${lmsIcon("users")}${enrolledCount} Learners</strong>
+            <span class="metric-sub"><a href="#students-section" style="color:var(--primary);text-decoration:underline;">View sample roster (${students.length} names)</a></span>
           </div>
           <div class="metric-card">
             <span class="metric-label">Course Access</span>
@@ -134,28 +131,24 @@ function renderCoursePage(course, assignments) {
         <!-- Action CTAs -->
         <div class="hero-actions-bar">
           ${isEnrolled ? `
-            <button class="btn-primary" disabled style="background:#166534;cursor:default;">
-              ✓ You are Enrolled in this Course
+            <button class="btn-enrolled" disabled>
+              ${lmsIcon("circle-check")}Enrolled
             </button>
           ` : `
-            <button class="btn-primary" onclick="handleDetailEnroll('${course.id}')">
+            <button class="btn-enroll" onclick="handleDetailEnroll('${course.id}')">
               Enroll in Course Now
             </button>
           `}
 
           ${isPurchased ? `
-            <button class="btn-ghost" disabled style="color:var(--primary);font-weight:600;">
-              ✓ Full License Purchased
+            <button class="btn-enrolled" disabled>
+              ${lmsIcon("circle-check")}Purchased
             </button>
           ` : `
             <button class="btn-buy" onclick="handleDetailBuy('${course.id}')">
-              💳 Buy Course (₹${(course.price || 4999).toLocaleString("en-IN")})
+              ${lmsIcon("credit-card")}Buy Course (₹${(course.price || 4999).toLocaleString("en-IN")})
             </button>
           `}
-
-          <a href="#assignments-section" class="btn-ghost" style="text-decoration:none;">
-            Jump to Assignments (${relatedAssignments.length}) ↓
-          </a>
         </div>
       </div>
     </header>
@@ -163,7 +156,7 @@ function renderCoursePage(course, assignments) {
     <!-- Estimated Finish Time & Study Pace Guide -->
     <section class="card time-estimation-card animate-in">
       <div class="time-card-header">
-        <div style="font-size:2rem;line-height:1;">⏳</div>
+        <div class="time-card-icon">${lmsIcon("clock")}</div>
         <div>
           <h3>Estimated Time to Complete & Learning Schedule</h3>
           <p class="muted">Based on average student completion speed in 5th Semester B.Tech CSE</p>
@@ -190,7 +183,7 @@ function renderCoursePage(course, assignments) {
       </div>
 
       <div class="pace-tip-box" style="margin-top:1.25rem;background:var(--surface-alt);border-radius:8px;padding:0.9rem 1.2rem;border-left:4px solid var(--accent);">
-        <strong>💡 Faculty Recommendation:</strong> Dedicate 45 minutes daily or 4 hours every weekend. Once you finish reviewing the modules below, proceed directly to the required course assignment to validate your credits.
+        <strong>${lmsIcon("lightbulb")}Faculty Recommendation:</strong> Dedicate 45 minutes daily or 4 hours every weekend. Once you finish reviewing the modules below, proceed directly to the required course assignment to validate your credits.
       </div>
     </section>
 
@@ -201,7 +194,6 @@ function renderCoursePage(course, assignments) {
           <h2>Course Curriculum & Modules (${moduleList.length} Units)</h2>
           <p class="muted">Sequential syllabus outline with unit objectives and estimated hours</p>
         </div>
-        <span class="badge badge-green">Zero-Popup Full Interface</span>
       </div>
 
       <div class="module-timeline-list">
@@ -218,10 +210,10 @@ function renderCoursePage(course, assignments) {
                   Comprehensive concepts, lecture notes, architecture diagrams, and laboratory practical exercises.
                 </p>
                 <div class="module-resource-pills">
-                  <span class="pill">📄 Lecture Slides</span>
-                  <span class="pill">💻 Code Examples</span>
-                  <span class="pill">🧪 Lab Sheet</span>
-                  <span class="pill">✅ Self-Check Quiz</span>
+                  <span class="pill">${lmsIcon("file-text")}Lecture Slides</span>
+                  <span class="pill">${lmsIcon("code")}Code Examples</span>
+                  <span class="pill">${lmsIcon("flask")}Lab Sheet</span>
+                  <span class="pill">${lmsIcon("circle-check")}Self-Check Quiz</span>
                 </div>
               </div>
             </div>
@@ -234,7 +226,7 @@ function renderCoursePage(course, assignments) {
     <section id="students-section" class="card enrolled-students-section animate-in">
       <div class="section-title-row">
         <div>
-          <h2>Enrolled Students in this Course (${students.length})</h2>
+          <h2>Student Roster (${students.length} names shown)</h2>
           <p class="muted">Active classmates registered under ${course.instructor} for Fall 2026</p>
         </div>
         <span class="badge badge-grey">Live Class Roster</span>
@@ -258,14 +250,13 @@ function renderCoursePage(course, assignments) {
     </section>
 
     <!-- Direct Transition to Assignments Section -->
-    <section id="assignments-section" class="card assignments-handoff-section animate-in" style="border:2px solid var(--primary);box-shadow:var(--shadow-glow);">
+    <section id="assignments-section" class="card assignments-handoff-section animate-in">
       <div class="section-title-row">
         <div>
-          <span class="badge badge-orange" style="margin-bottom:0.4rem;display:inline-block;">Direct Next Step</span>
           <h2>Course Assessments & Assignments</h2>
-          <p class="muted">After completing your module study, review deadlines and submit your deliverables directly</p>
+          <p class="muted">Review deadlines and submission status for this course.</p>
         </div>
-        <a href="assignments.html" class="btn-primary" style="text-decoration:none;">Open Full Assignments Portal →</a>
+        <a href="assignments.html" class="btn-secondary" style="text-decoration:none;">Open assignments</a>
       </div>
 
       ${relatedAssignments.length > 0 ? `
@@ -289,11 +280,6 @@ function renderCoursePage(course, assignments) {
                     Due Date: <strong>${asn.dueDate}</strong> &bull; Max Marks: <strong>${asn.maxMarks || 50}</strong>
                   </p>
                 </div>
-                <div>
-                  <a href="assignments.html" class="btn-primary" style="text-decoration:none;white-space:nowrap;">
-                    ${sub ? "View Submission" : "Submit Deliverable →"}
-                  </a>
-                </div>
               </div>
             `;
           }).join("")}
@@ -301,34 +287,9 @@ function renderCoursePage(course, assignments) {
       ` : `
         <div style="text-align:center;padding:2rem;">
           <p class="muted">No pending assignments currently scheduled for this module.</p>
-          <a href="assignments.html" class="btn-primary" style="display:inline-block;margin-top:1rem;text-decoration:none;">Go to All Assignments</a>
         </div>
       `}
-
-      <!-- Large Next Page Banner -->
-      <div class="next-step-banner" style="margin-top:2rem;background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;border-radius:12px;padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
-        <div>
-          <h3 style="color:#fff;font-size:1.4rem;">Finished reviewing ${course.code}?</h3>
-          <p style="color:#e6f2e9;margin-top:0.2rem;font-size:0.95rem;">Jump directly to the university submissions portal to complete and submit your lab project.</p>
-        </div>
-        <a href="assignments.html" class="btn-ghost" style="background:#fff;color:var(--primary-dark);font-weight:700;padding:0.75rem 1.5rem;text-decoration:none;border-radius:8px;">
-          Proceed to Assignments →
-        </a>
-      </div>
     </section>
-
-    <!-- Next Page Bottom Navigation Bar -->
-    <div class="bottom-page-nav animate-in">
-      <a href="courses.html" class="btn-ghost" style="text-decoration:none;">
-        ← Back to All Courses
-      </a>
-      <a href="dashboard.html" class="btn-ghost" style="text-decoration:none;">
-        🏠 Student Dashboard
-      </a>
-      <a href="assignments.html" class="btn-primary" style="text-decoration:none;">
-        Next Page: Assignments Portal →
-      </a>
-    </div>
   `;
 }
 
@@ -345,7 +306,7 @@ function handleDetailEnroll(courseId) {
     enrolled.push(courseId);
     localStorage.setItem("lms_enrolled", JSON.stringify(enrolled));
   }
-  alert(`🎉 Success! You have enrolled in "${currentCourse.title}".`);
+  alert(`You have enrolled in "${currentCourse.title}".`);
   renderCoursePage(currentCourse, allAssignments);
 }
 
@@ -357,24 +318,5 @@ function handleDetailBuy(courseId) {
     return;
   }
 
-  // Trigger checkout simulation modal
-  if (typeof openCheckoutModal === "function") {
-    openCheckoutModal(currentCourse);
-  } else {
-    const confirmed = confirm(`Proceed with simulated payment of ₹${(currentCourse.price || 4999).toLocaleString("en-IN")} for "${currentCourse.title}"?`);
-    if (confirmed) {
-      const purchased = JSON.parse(localStorage.getItem("lms_purchased") || "[]");
-      if (!purchased.includes(courseId)) {
-        purchased.push(courseId);
-        localStorage.setItem("lms_purchased", JSON.stringify(purchased));
-      }
-      const enrolled = JSON.parse(localStorage.getItem("lms_enrolled") || "[]");
-      if (!enrolled.includes(courseId)) {
-        enrolled.push(courseId);
-        localStorage.setItem("lms_enrolled", JSON.stringify(enrolled));
-      }
-      alert("🎉 Payment Successful! Full course access granted.");
-      renderCoursePage(currentCourse, allAssignments);
-    }
-  }
+  openRazorpaySimulation(currentCourse, () => renderCoursePage(currentCourse, allAssignments));
 }

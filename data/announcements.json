@@ -1,5 +1,32 @@
 [
-  { "date": "2026-10-26", "title": "Mid-term schedule released", "text": "Mid-term exams begin from the first week of November. Check the notice board for the timetable." },
-  { "date": "2026-10-24", "title": "Cloud Computing lab shifted", "text": "Lab session for BCSE3001 moves to Lab 4 from this Friday." },
-  { "date": "2026-10-21", "title": "Project submission reminder", "text": "Full-Stack Web Development mini projects must be submitted before the due date." }
+  {
+    "date": "2026-10-01",
+    "title": "Welcome to the Fall 2026 Semester!",
+    "text": "Dear students, welcome back to GLA University for the Fall 2026 semester. All courses are now live on the LMS portal. Please check your enrolled courses, download the syllabus, and review the academic calendar. Wishing you a productive and successful semester ahead!"
+  },
+  {
+    "date": "2026-10-05",
+    "title": "Mid-Semester Examination Schedule Released",
+    "text": "The mid-semester examination schedule for all 5th Semester CSE courses has been published. Exams will be conducted from October 20 to October 30, 2026. Students are advised to download their admit cards from the student portal and report to exam halls 15 minutes before the scheduled time."
+  },
+  {
+    "date": "2026-10-10",
+    "title": "Campus Placement Drive — TCS & Infosys",
+    "text": "TCS and Infosys will be conducting on-campus placement drives on October 25-26, 2026. Eligible students (CGPA ≥ 7.0, no active backlogs) must register through the Training & Placement portal by October 18. Pre-placement talks will be held in Auditorium Hall on October 22."
+  },
+  {
+    "date": "2026-10-18",
+    "title": "GLA Hackathon 2026 — Registrations Open!",
+    "text": "Registrations are now open for GLA Hackathon 2026, a 36-hour coding marathon with exciting prizes worth ₹2,00,000! Form teams of 2-4 members and register on the hackathon portal before November 1, 2026. Themes include AI/ML, FinTech, HealthTech, and Sustainability. Mentors from Google, Microsoft, and Amazon will be available during the event."
+  },
+  {
+    "date": "2026-10-25",
+    "title": "Central Library — Extended Hours Announcement",
+    "text": "In view of the upcoming end-semester examinations, the Central Library will operate on extended hours from November 1 to December 15, 2026. New timings: Monday to Saturday — 7:00 AM to 11:00 PM, Sunday — 9:00 AM to 9:00 PM. Additional reading rooms on the 3rd floor will also be opened for quiet study sessions."
+  },
+  {
+    "date": "2026-11-01",
+    "title": "End-Semester Examination Schedule — December 2026",
+    "text": "The end-semester examination schedule for 5th Semester (Odd Semester 2026-27) has been finalized. Exams will commence from December 14, 2026 and conclude by December 28, 2026. Detailed date sheets are available on the university website and student portal. Students must clear all fee dues to receive their admit cards."
+  }
 ]

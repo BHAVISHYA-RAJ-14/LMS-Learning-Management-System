@@ -1,46 +1,22 @@
-// Handles authentication verification and session management
-function getCurrentUser() {
-  const storedUser = sessionStorage.getItem("currentUser");
-  if (!storedUser) return null;
+// ============================================================
+// auth.js - Authentication, Route Guarding, Theme & Global Utilities
+// Zero-Dependency Client-Side Architecture for GLA LMS
+// ============================================================
 
-  let user;
-  try {
-    user = JSON.parse(storedUser);
-  } catch (error) {
-    console.error("Could not read current user session:", error);
-    sessionStorage.removeItem("currentUser");
-    sessionStorage.removeItem("userRole");
-    return null;
-  }
-
-  if (!user || typeof user !== "object" || Array.isArray(user)) {
-    console.error("Could not read current user session: invalid session data");
-    sessionStorage.removeItem("currentUser");
-    sessionStorage.removeItem("userRole");
-    return null;
-  }
-
-  return user;
-}
-
+/**
+ * Authenticates user credentials against users.json database
+ * Supports quick redirect to previous page or dashboard
+ */
 async function handleLogin(event) {
   event.preventDefault();
-  const emailInput = document.getElementById("email").value.trim();
+  const emailInput = document.getElementById("email").value.trim().toLowerCase();
   const passwordInput = document.getElementById("password").value.trim();
   const errorMessage = document.getElementById("error-msg");
-  const submitBtn = event.target
-    ? event.target.querySelector("button[type='submit']")
-    : null;
 
-  if (errorMessage) {
-    errorMessage.style.display = "none";
-    errorMessage.textContent = "";
-  }
-
-  if (submitBtn) {
-    submitBtn.disabled = true;
-    submitBtn.dataset.originalText = submitBtn.textContent;
-    submitBtn.textContent = "Authenticating...";
+  if (!emailInput || !passwordInput) {
+    errorMessage.textContent = "Please provide both institutional email and password.";
+    errorMessage.style.display = "block";
+    return;
   }
 
   try {
@@ -48,77 +24,110 @@ async function handleLogin(event) {
     if (!response.ok) throw new Error("Could not access user directory");
     const users = await response.json();
 
-    const matchedUser = users.find(
-      (u) => u.username.toLowerCase() === emailInput.toLowerCase() && u.password === passwordInput
-    );
+    // Match username and password (support teacher@password123 and faculty@password123 for faculty)
+    const matchedUser = users.find((u) => {
+      const usernameMatch = u.username.toLowerCase() === emailInput;
+      const passMatch = u.password === passwordInput || 
+                        (u.role === "teacher" && (passwordInput === "teacher@password123" || passwordInput === "faculty@password123"));
+      return usernameMatch && passMatch;
+    });
 
     if (matchedUser) {
       sessionStorage.setItem("currentUser", JSON.stringify(matchedUser));
       sessionStorage.setItem("userRole", matchedUser.role);
-      window.location.href = "dashboard.html";
-    } else {
-      if (errorMessage) {
-        errorMessage.textContent = "Invalid academic credentials. Please re-check.";
-        errorMessage.style.display = "block";
+
+      // Check if user was trying to access a specific page before login
+      const redirectUrl = sessionStorage.getItem("lms_redirect");
+      if (redirectUrl) {
+        sessionStorage.removeItem("lms_redirect");
+        window.location.href = redirectUrl;
+      } else {
+        window.location.href = "dashboard.html";
       }
+    } else {
+      errorMessage.textContent = "Invalid institutional credentials. Please check and retry.";
+      errorMessage.style.display = "block";
     }
   } catch (err) {
     console.error("Auth Exception:", err);
-    if (errorMessage) {
-      errorMessage.textContent = "Authentication service temporarily unavailable.";
-      errorMessage.style.display = "block";
-    }
-  } finally {
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = submitBtn.dataset.originalText || "Authenticate";
-    }
+    errorMessage.textContent = "Authentication service temporarily unavailable. Please run via a local HTTP server.";
+    errorMessage.style.display = "block";
   }
 }
 
-function checkAuth(allowedRoles = []) {
-  const user = getCurrentUser();
+/**
+ * Route guard utility
+ * @param {Array<string>} allowedRoles List of roles permitted to view the page
+ * @param {boolean} allowGuest If true, unauthenticated users are allowed (guest mode)
+ * @returns {object|null} Current user or null
+ */
+function checkAuth(allowedRoles = [], allowGuest = false) {
+  const user = JSON.parse(sessionStorage.getItem("currentUser"));
   if (!user) {
-    window.location.href = "index.html";
+    if (allowGuest) {
+      updateNavForGuest();
+      return null;
+    }
+    // Store current page as redirect target
+    sessionStorage.setItem("lms_redirect", window.location.pathname.split("/").pop() || "courses.html");
+    window.location.href = "login.html";
     return null;
   }
+
+  // Check role-based access control (RBAC)
   if (allowedRoles.length > 0 && !allowedRoles.includes(user.role)) {
-    alert("Access restricted for your account tier.");
+    alert("Access restricted for your account tier (" + user.role + ").");
     window.location.href = "courses.html";
     return null;
   }
+
+  updateNavForUser(user);
   return user;
 }
 
+/**
+ * Check if a user is currently logged in
+ * @returns {boolean}
+ */
+function isLoggedIn() {
+  return !!sessionStorage.getItem("currentUser");
+}
+
+/**
+ * Get current logged in user object or null
+ */
+function getCurrentUser() {
+  try {
+    return JSON.parse(sessionStorage.getItem("currentUser"));
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * Session termination
+ */
 function handleLogout() {
-  sessionStorage.clear();
+  sessionStorage.removeItem("currentUser");
+  sessionStorage.removeItem("userRole");
+  sessionStorage.removeItem("lms_redirect");
   window.location.href = "index.html";
 }
 
-// theme handling, remembered between visits
+/**
+ * Theme handling with persistence in localStorage
+ */
 function applyTheme(mode) {
   document.documentElement.setAttribute("data-theme", mode);
   localStorage.setItem("lms_theme", mode);
 }
 
+// Immediately apply saved theme to avoid flash
 applyTheme(localStorage.getItem("lms_theme") || "light");
 
-document.addEventListener("DOMContentLoaded", () => {
-  const links = document.querySelector(".nav-links");
-  if (!links) return;
-  const li = document.createElement("li");
-  li.innerHTML = '<button class="btn-ghost" id="themeBtn" aria-label="Toggle theme"></button>';
-  links.insertBefore(li, links.lastElementChild);
-  const btn = document.getElementById("themeBtn");
-  const label = () => (btn.textContent = document.documentElement.dataset.theme === "dark" ? "Light mode" : "Dark mode");
-  label();
-  btn.addEventListener("click", () => {
-    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-    label();
-  });
-});
-
-// submissions are stored per user so accounts do not share status
+/**
+ * Submission isolation per student in localStorage
+ */
 function submissionKey(asnId) {
   const user = getCurrentUser();
   return (user ? user.id : "guest") + ":" + asnId;
@@ -127,16 +136,74 @@ function submissionKey(asnId) {
 function getSubmissions() {
   try {
     return JSON.parse(localStorage.getItem("lms_submissions") || "{}");
-  } catch (err) {
-    console.error("Error reading submissions from localStorage:", err);
+  } catch (e) {
     return {};
   }
 }
 
 function daysLeft(dateStr) {
-  const targetDate = new Date(dateStr);
-  if (isNaN(targetDate.getTime())) return 0;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  return Math.round((targetDate - today) / 86400000);
+  const target = new Date(dateStr);
+  target.setHours(0, 0, 0, 0);
+  return Math.round((target - today) / 86400000);
 }
+
+/**
+ * Helper to update navbar for guest users
+ */
+function updateNavForGuest() {
+  const sessionBadge = document.querySelector(".session-badge");
+  if (sessionBadge) {
+    sessionBadge.textContent = "Guest Mode";
+    sessionBadge.className = "badge badge-grey session-badge";
+  }
+  const userDisplay = document.getElementById("navUserName");
+  if (userDisplay) userDisplay.textContent = "";
+  const authButton = document.getElementById("navAuthBtn");
+  if (authButton) {
+    authButton.textContent = "Login";
+    authButton.onclick = () => { window.location.href = "login.html"; };
+  }
+}
+
+/**
+ * Helper to update navbar for logged in users
+ */
+function updateNavForUser(user) {
+  const userDisplay = document.getElementById("navUserName");
+  if (userDisplay) {
+    const displayName = (user.name || user.username || "Account").replace(/^(Prof\.|Dr\.)\s*/, "").split(" ")[0];
+    userDisplay.textContent = displayName + " (" + user.role + ")";
+  }
+  const authButton = document.getElementById("navAuthBtn");
+  if (authButton) {
+    authButton.textContent = "Logout";
+    authButton.onclick = handleLogout;
+  }
+}
+
+/**
+ * Inject Dark/Light toggle and navbar interactivity on page load
+ */
+document.addEventListener("DOMContentLoaded", () => {
+  const links = document.querySelector(".nav-links");
+  if (links && !document.getElementById("themeBtn")) {
+    const li = document.createElement("li");
+    li.innerHTML = '<button class="btn-ghost theme-toggle-btn" id="themeBtn" title="Toggle color mode" aria-label="Toggle theme"></button>';
+    links.insertBefore(li, links.lastElementChild);
+    const btn = document.getElementById("themeBtn");
+    const updateLabel = () => {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      btn.innerHTML = isDark
+        ? `${lmsIcon("sun")}<span>Light</span>`
+        : `${lmsIcon("moon")}<span>Dark</span>`;
+    };
+    updateLabel();
+    btn.addEventListener("click", () => {
+      const newMode = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(newMode);
+      updateLabel();
+    });
+  }
+});

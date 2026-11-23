@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Module Details &amp; Assignments – GLA University LMS</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/icons.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/payment.js" defer></script>
+  <script src="js/course-detail.js" defer></script>
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      GLA LMS <span class="badge badge-green session-badge">Academic Portal</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="courses.html" class="active">Courses</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="assignments.html">Assignments</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><span id="navUserName" class="nav-user-name" aria-live="polite"></span></li>
+      <li><button id="navAuthBtn" class="btn-ghost" onclick="handleLogout()">Logout</button></li>
+    </ul>
+  </nav>
+
+  <!-- Full-Page Course Module Interface Container -->
+  <main class="main-container" style="max-width:1150px;margin:2rem auto;padding:0 1.5rem;">
+    <div id="courseDetailContainer">
+      <div class="card" style="text-align:center;padding:3rem;">
+        <p class="muted">Loading course syllabus and module roadmap...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="text-align:center;padding:2.5rem 1rem;background:var(--surface);border-top:1px solid var(--border);margin-top:3rem;">
+    <p style="font-weight:700;color:var(--text);margin-bottom:0.3rem;">GLA University &bull; Learning Management System</p>
+    <p class="muted" style="font-size:0.9rem;">
+      Full Module Interface &bull; Zero Popups &bull; Integrated Assignments Pipeline &bull; Group 5
+    </p>
+  </footer>
+</body>
+</html>
